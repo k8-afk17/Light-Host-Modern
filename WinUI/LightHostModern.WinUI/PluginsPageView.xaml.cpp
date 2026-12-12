@@ -138,6 +138,29 @@ void PluginsPageView::PluginActions_Click(winrt::Windows::Foundation::IInspectab
         winrt::get_self<MainWindow>(target.as<winrt::LightHostModernWinUI::MainWindow>())->PluginActions_Click(arg0, arg1);
 }
 
+void PluginsPageView::PluginStatus_Click(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::RoutedEventArgs const& arg1)
+{
+    if (catalogActions) return;
+    if (auto target = owner.get())
+        winrt::get_self<MainWindow>(target.as<winrt::LightHostModernWinUI::MainWindow>())->PluginStatus_Click(arg0, arg1);
+}
+
+// A left click on a running plugin's card opens its editor. Clicks on the card's
+// buttons (status badge, actions) keep their own behavior.
+void PluginsPageView::PluginCard_Tapped(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::Input::TappedRoutedEventArgs const& arg1)
+{
+    using namespace Microsoft::UI::Xaml;
+    if (catalogActions) return;
+    const auto card = arg0.as<FrameworkElement>();
+    const auto item = card.DataContext().try_as<winrt::LightHostModernWinUI::PluginItem>();
+    if (!item || !item.Running()) return;
+    for (auto node = arg1.OriginalSource().try_as<DependencyObject>(); node && node != card; node = Media::VisualTreeHelper::GetParent(node))
+        if (node.try_as<Controls::Primitives::ButtonBase>()) return;
+    arg1.Handled(true);
+    if (auto target = owner.get())
+        winrt::get_self<MainWindow>(target.as<winrt::LightHostModernWinUI::MainWindow>())->OpenPluginEditor_Click(arg0, arg1);
+}
+
 
 
 void PluginsPageView::RunningPluginItem_DragOver(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::DragEventArgs const& arg1)

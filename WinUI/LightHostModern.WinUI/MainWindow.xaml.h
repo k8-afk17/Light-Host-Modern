@@ -94,6 +94,7 @@ namespace winrt::LightHostModernWinUI::implementation
         void RunningPluginItem_DragOver(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::DragEventArgs const&);
         winrt::fire_and_forget RunningPluginItem_Drop(winrt::Windows::Foundation::IInspectable, Microsoft::UI::Xaml::DragEventArgs);
         winrt::fire_and_forget BypassPlugin_Click(winrt::Windows::Foundation::IInspectable, Microsoft::UI::Xaml::RoutedEventArgs);
+        void PluginStatus_Click(winrt::Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         winrt::fire_and_forget OpenPluginEditor_Click(winrt::Windows::Foundation::IInspectable, Microsoft::UI::Xaml::RoutedEventArgs);
         winrt::fire_and_forget DuplicatePlugin_Click(winrt::Windows::Foundation::IInspectable, Microsoft::UI::Xaml::RoutedEventArgs);
         winrt::fire_and_forget RemovePlugin_Click(winrt::Windows::Foundation::IInspectable, Microsoft::UI::Xaml::RoutedEventArgs);

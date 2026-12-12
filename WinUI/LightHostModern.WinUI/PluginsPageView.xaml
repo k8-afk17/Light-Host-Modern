@@ -45,7 +45,7 @@
                         <Border Grid.Row="1" Width="1" HorizontalAlignment="Left" Margin="16,0,0,0" Background="{ThemeResource AppTextSecondaryBrush}" Visibility="{x:Bind TailVisibility, Mode=OneWay}" />
                         <Border Grid.RowSpan="2" Height="1" VerticalAlignment="Center" Margin="16,0,0,0" Background="{ThemeResource AppTextSecondaryBrush}" />
                     </Grid>
-            <Border Grid.Column="1" Style="{StaticResource AppCardStyle}" Margin="0,8,0,0" PointerEntered="PluginCard_PointerEntered" PointerExited="PluginCard_PointerExited">
+            <Border Grid.Column="1" Style="{StaticResource AppCardStyle}" Margin="0,8,0,0" PointerEntered="PluginCard_PointerEntered" PointerExited="PluginCard_PointerExited" Tag="{x:Bind Id, Mode=OneWay}" Tapped="PluginCard_Tapped">
             <Grid MinHeight="{x:Bind RowHeight, Mode=OneWay}" ColumnSpacing="16" AutomationProperties.Name="{x:Bind AccessibleName, Mode=OneWay}" AllowDrop="{x:Bind CanReorder, Mode=OneWay}" DragOver="RunningPluginItem_DragOver" Drop="RunningPluginItem_Drop">
                 <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -57,10 +57,13 @@
 
                 </StackPanel>
                 <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <!-- A running plugin's badge toggles its bypass, like the menu's Bypass/Enable item. -->
+                    <Button Tag="{x:Bind Id, Mode=OneWay}" IsEnabled="{x:Bind Running, Mode=OneWay}" Click="PluginStatus_Click" AutomationProperties.Name="{x:Bind Status, Mode=OneWay}" Padding="0" MinWidth="0" MinHeight="0" BorderThickness="0" Background="Transparent" VerticalAlignment="Center">
                     <Border Style="{x:Bind StatusBadgeStyle, Mode=OneWay}"><StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                         <FontIcon VerticalAlignment="Center" Glyph="{x:Bind StateGlyph, Mode=OneWay}" Style="{x:Bind StatusIconStyle, Mode=OneWay}" FontSize="12" />
                         <TextBlock VerticalAlignment="Center" TextLineBounds="Tight" Text="{x:Bind Status, Mode=OneWay}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
                     </StackPanel></Border>
+                    </Button>
                     <Button AutomationProperties.AutomationId="{x:Bind Id, Mode=OneWay}" AutomationProperties.Name="{x:Bind ActionName, Mode=OneWay}" Click="PluginActions_Click" Width="36" MinWidth="36" Height="32" Padding="0"><FontIcon Glyph="&#xE712;" FontSize="16" /></Button>
                 </StackPanel>
             </Grid>

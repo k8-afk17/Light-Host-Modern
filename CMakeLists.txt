@@ -476,7 +476,7 @@ juce_add_binary_data(LightHostModernData
 juce_add_binary_data(LightHostModernLocales
     NAMESPACE LightHostModernLocales
     HEADER_NAME LightHostModernLocales.h
-    SOURCES WinUI/LightHostModern.WinUI/Locales/en-us.json WinUI/LightHostModern.WinUI/Locales/pt-br.json)
+    SOURCES WinUI/LightHostModern.WinUI/Locales/en-us.json WinUI/LightHostModern.WinUI/Locales/pt-br.json WinUI/LightHostModern.WinUI/Locales/ko-kr.json)
 
 target_compile_definitions(LightHostModern
     PRIVATE

@@ -19,6 +19,8 @@ struct PluginsPageView : PluginsPageViewT<PluginsPageView>
     winrt::weak_ref<winrt::Windows::Foundation::IInspectable> owner;
     void GlobalAudioControl_Click(winrt::Windows::Foundation::IInspectable arg0, Microsoft::UI::Xaml::RoutedEventArgs arg1);
     void PluginActions_Click(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::RoutedEventArgs const& arg1);
+    void PluginStatus_Click(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::RoutedEventArgs const& arg1);
+    void PluginCard_Tapped(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::Input::TappedRoutedEventArgs const& arg1);
     void RunningPluginItem_DragOver(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::DragEventArgs const& arg1);
     void RunningPluginItem_Drop(winrt::Windows::Foundation::IInspectable arg0, Microsoft::UI::Xaml::DragEventArgs arg1);
     void RunningPluginsListView_DragItemsCompleted(winrt::Windows::Foundation::IInspectable const& arg0, Microsoft::UI::Xaml::Controls::DragItemsCompletedEventArgs const& arg1);

@@ -23,14 +23,15 @@ namespace
 		const auto settings = File(lightHostModern::RuntimeProfile::current().uiSettings().wstring().c_str());
 		wchar_t language[32] {};
 		GetPrivateProfileStringW(L"Localization", L"Language", L"en-us", language, 32, settings.getFullPathName().toWideCharPointer());
-		const String fileName = String(language).equalsIgnoreCase("pt-br") ? "pt-br.json" : "en-us.json";
-		for (int i = 0; i < LightHostModernLocales::namedResourceListSize; ++i)
-			if (String(LightHostModernLocales::originalFilenames[i]).endsWith(fileName))
-			{
-				int size = 0;
-				const auto* data = LightHostModernLocales::getNamedResource(LightHostModernLocales::namedResourceList[i], size);
-				return lightHostModern::parseBoundedJson(String::fromUTF8(data, size));
-			}
+		// Use the embedded locale named by the UI's language; unknown names fall back to en-us.
+		for (const auto& fileName : { String(language).toLowerCase() + ".json", String("en-us.json") })
+			for (int i = 0; i < LightHostModernLocales::namedResourceListSize; ++i)
+				if (String(LightHostModernLocales::originalFilenames[i]).fromLastOccurrenceOf("/", false, false).equalsIgnoreCase(fileName))
+				{
+					int size = 0;
+					const auto* data = LightHostModernLocales::getNamedResource(LightHostModernLocales::namedResourceList[i], size);
+					return lightHostModern::parseBoundedJson(String::fromUTF8(data, size));
+				}
 		return {};
 	}
 

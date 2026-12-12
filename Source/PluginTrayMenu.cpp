@@ -282,8 +282,9 @@ public:
         menu.addItem(id, title.replaceCharacters("\r\n\t", "   "), enabled, checked);
     }
     void separator() { menu.addSeparator(); }
-    void submenu(const String& title, TrayMenu& child)
-    { menu.addSubMenu(title.replaceCharacters("\r\n\t", "   "), child.menu); }
+    // A nonzero id makes the parent row itself clickable as well as opening the submenu.
+    void submenu(const String& title, TrayMenu& child, int id = 0)
+    { menu.addSubMenu(title.replaceCharacters("\r\n\t", "   "), child.menu, true, Image(), false, id); }
     PopupMenu menu;
 };
 
@@ -372,7 +373,14 @@ void showPluginTrayMenu(AudioEngine& engine, const var& locale, Component& owner
             }
             pluginMenu.separator();
             command(pluginMenu, text("tray.removeFromChain", "Remove from chain..."), { TrayAction::Kind::removePlugin, record.id }, writable);
-            target.submenu(runningName(i), pluginMenu);
+            // Clicking the plugin's own row opens its editor, like the submenu's first item.
+            int openId = 0;
+            if (loaded)
+            {
+                actions.push_back({ TrayAction::Kind::openEditor, record.id });
+                openId = static_cast<int>(actions.size());
+            }
+            target.submenu(runningName(i), pluginMenu, openId);
         });
     }
     root.submenu((engine.isChainMode() ? text("nav.plugins", "Plugins") : text("plugins.running", "Running")) + " (" + String(static_cast<int>(running.size())) + ")", runningMenu);

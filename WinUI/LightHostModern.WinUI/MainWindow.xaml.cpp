@@ -4489,6 +4489,12 @@ namespace winrt::LightHostModernWinUI::implementation
         }
     }
 
+    void MainWindow::PluginStatus_Click(IInspectable const& sender, RoutedEventArgs const& args)
+    {
+        // Same guard as the action menu, which disables Bypass/Enable while the session is read-only.
+        if (sessionWritable) BypassPlugin_Click(sender, args);
+    }
+
     winrt::fire_and_forget MainWindow::BypassPlugin_Click(IInspectable sender, RoutedEventArgs)
     {
         auto lifetime = get_strong();
